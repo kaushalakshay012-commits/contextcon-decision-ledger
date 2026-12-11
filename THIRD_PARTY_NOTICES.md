@@ -1,0 +1,2 @@
+# Third-party notices
+The source package contains original demo code and synthetic fixtures. The app uses Node.js built-ins and system fonts. The workflow fetches the upstream Meko release from Yugabyte and checks the Linux archive digest. Meko binaries and models are distributed upstream. Playwright, Chrome and FFmpeg are optional recording tools. The downloadable demonstration uses FFmpeg's Flite speech filter and local UI footage. Product names identify the products used.

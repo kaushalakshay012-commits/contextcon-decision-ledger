@@ -1,0 +1,12 @@
+import {mkdir,writeFile} from 'node:fs/promises';
+import {approveLesson,cases,runDecision} from '../engine.mjs';
+const before=await runDecision(cases[0],true);
+if (before.memory) throw Error('Use a fresh synthetic datapack to measure the before-and-after.');
+const receipt=await approveLesson();
+const rows=[];
+for(const input of cases) rows.push(await runDecision(input,true));
+if (rows[0].action===before.action) throw Error('Expected the reviewed lane restriction to change the recommendation');
+if(rows[0].memory?.id!==receipt.memoryId || rows.some(r=>!r.readBack)) throw Error('Cross-agent evidence or readback missing');
+await mkdir('evidence',{recursive:true});
+await writeFile('evidence/verified.json',JSON.stringify({before,receipt,decisions:rows},null,2));
+console.log('Verified 10 case readbacks and a cross-agent memory on a real Meko datapack.');

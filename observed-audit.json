@@ -1,0 +1,39 @@
+{
+  "run": "159ca7d2-06ad-4357-ba55-5e48c6f4f146",
+  "case": {
+    "id": "EX-2412",
+    "name": "Customs inspection",
+    "supplier": "Solstice",
+    "orders": 24,
+    "delay": 7,
+    "capacity": 45,
+    "confirmed": false
+  },
+  "mode": "Local practice",
+  "time": "2026-12-11T13:35:54.975Z",
+  "steps": [
+    {
+      "agent": "Intake",
+      "evidence": "EX-2412 · 24 one-unit priority orders · 7 days of delay"
+    },
+    {
+      "agent": "Supplier risk",
+      "evidence": "Practice run uses the selected case only."
+    },
+    {
+      "agent": "Impact",
+      "evidence": "24 × 45% = 10 whole orders potentially covered. 14 remain exposed."
+    },
+    {
+      "agent": "Policy and audit",
+      "evidence": "Escalate for a confirmed ship date. Planner approval required."
+    }
+  ],
+  "action": "Escalate for a confirmed ship date",
+  "protectedOrders": 10,
+  "remaining": 14,
+  "approval": "Escalated",
+  "memory": null,
+  "conversationId": null,
+  "readBack": false
+}
