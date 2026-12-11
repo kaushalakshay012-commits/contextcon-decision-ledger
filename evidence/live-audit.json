@@ -1,0 +1,42 @@
+{
+  "run": "e50bd28c-367e-4bcd-9cfd-f245af29dfcf",
+  "case": {
+    "id": "EX-2418",
+    "name": "Repeat port closure",
+    "supplier": "Northstar",
+    "orders": 42,
+    "delay": 12,
+    "capacity": 60,
+    "confirmed": true
+  },
+  "mode": "Meko MCP",
+  "time": "2026-12-11T14:58:51.034Z",
+  "steps": [
+    {
+      "agent": "Intake",
+      "evidence": "EX-2418 · 42 one-unit priority orders · 12 days of delay"
+    },
+    {
+      "agent": "Supplier risk",
+      "evidence": "Retrieved planner-approved lane restriction from memory 24e1f96a-05a5-41a7-a28e-dbb0371ddb9e"
+    },
+    {
+      "agent": "Impact",
+      "evidence": "42 × 60% = 25 whole orders potentially covered. 17 remain exposed."
+    },
+    {
+      "agent": "Policy and audit",
+      "evidence": "Propose splitting 25 orders via EAST. Planner approval required."
+    }
+  ],
+  "action": "Propose splitting 25 orders via EAST",
+  "protectedOrders": 25,
+  "remaining": 17,
+  "approval": "Reviewed",
+  "memory": {
+    "id": "24e1f96a-05a5-41a7-a28e-dbb0371ddb9e",
+    "text": "DL-FIX-08 | Northstar port delay | Use the EAST lane for a split shipment only. WEST requires a fresh quality release. Confirm the alternate allocation with the planner."
+  },
+  "conversationId": "e50bd28c367e4bcd9cfdf245af29dfcf",
+  "readBack": true
+}

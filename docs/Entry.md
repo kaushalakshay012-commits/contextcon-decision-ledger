@@ -8,6 +8,10 @@ A planner facing a delayed shipment must decide which orders an alternate suppli
 **Built with** Node.js, browser JavaScript, Meko MCP and deterministic planning rules.  
 **AI assistance** AI assisted with code, synthetic fixtures, documentation and narration.
 
-## Publication status
+## Public entry materials
 
-The source and optional note are prepared. The included narrated recording demonstrates the local app. The public repository URL, hosted final demo URL and verified live evidence are pending. The GitHub workflow includes recording and verification steps for a compatible runner. Use the resulting live recording and confirmed public links for the competition form.
+[Public repository](https://github.com/kaushalakshay012-commits/contextcon-decision-ledger) · [Live demo video](https://raw.githubusercontent.com/kaushalakshay012-commits/contextcon-decision-ledger/main/demo/Decision-Ledger-Live.mp4) · [Technical note](https://github.com/kaushalakshay012-commits/contextcon-decision-ledger/blob/main/docs/Technical-Note.md)
+
+The verified run preserved ten decisions in ten Meko conversations. One reviewer-approved memory changed the Northstar recommendation to the EAST lane for 25 orders. The data is synthetic. The published materials are ready for entry, and HackerEarth submission is pending.
+
+[GitHub verification run](https://github.com/kaushalakshay012-commits/contextcon-decision-ledger/actions/runs/48808004791)

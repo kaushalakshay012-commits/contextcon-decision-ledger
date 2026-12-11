@@ -1,0 +1,447 @@
+{
+  "before": {
+    "run": "3f665482-fbd3-49fd-af23-0be625e6c422",
+    "case": {
+      "id": "EX-2418",
+      "name": "Repeat port closure",
+      "supplier": "Northstar",
+      "orders": 42,
+      "delay": 12,
+      "capacity": 60,
+      "confirmed": true
+    },
+    "mode": "Meko MCP",
+    "time": "2026-12-11T14:57:45.088Z",
+    "steps": [
+      {
+        "agent": "Intake",
+        "evidence": "EX-2418 · 42 one-unit priority orders · 12 days of delay"
+      },
+      {
+        "agent": "Supplier risk",
+        "evidence": "No applicable reviewed lane rule was retrieved."
+      },
+      {
+        "agent": "Impact",
+        "evidence": "42 × 60% = 25 whole orders potentially covered. 17 remain exposed."
+      },
+      {
+        "agent": "Policy and audit",
+        "evidence": "Request lane qualification before allocation. Planner approval required."
+      }
+    ],
+    "action": "Request lane qualification before allocation",
+    "protectedOrders": 25,
+    "remaining": 17,
+    "approval": "Awaiting planner",
+    "memory": null,
+    "conversationId": "3f665482fbd349fdaf230be625e6c422",
+    "readBack": true
+  },
+  "receipt": {
+    "memoryId": "ef28baab-7c7e-4725-a5d9-35a134d1a04e",
+    "conversationId": "50c66f3b39864ee3a0064edfe4b8af23",
+    "writer": "ledger-reviewer"
+  },
+  "decisions": [
+    {
+      "run": "e6615f19-954c-408f-a61b-526fa0fe76c2",
+      "case": {
+        "id": "EX-2418",
+        "name": "Repeat port closure",
+        "supplier": "Northstar",
+        "orders": 42,
+        "delay": 12,
+        "capacity": 60,
+        "confirmed": true
+      },
+      "mode": "Meko MCP",
+      "time": "2026-12-11T14:57:45.171Z",
+      "steps": [
+        {
+          "agent": "Intake",
+          "evidence": "EX-2418 · 42 one-unit priority orders · 12 days of delay"
+        },
+        {
+          "agent": "Supplier risk",
+          "evidence": "Retrieved planner-approved lane restriction from memory ef28baab-7c7e-4725-a5d9-35a134d1a04e"
+        },
+        {
+          "agent": "Impact",
+          "evidence": "42 × 60% = 25 whole orders potentially covered. 17 remain exposed."
+        },
+        {
+          "agent": "Policy and audit",
+          "evidence": "Propose splitting 25 orders via EAST. Planner approval required."
+        }
+      ],
+      "action": "Propose splitting 25 orders via EAST",
+      "protectedOrders": 25,
+      "remaining": 17,
+      "approval": "Awaiting planner",
+      "memory": {
+        "id": "ef28baab-7c7e-4725-a5d9-35a134d1a04e",
+        "text": "DL-FIX-08 | Northstar port delay | Use the EAST lane for a split shipment only. WEST requires a fresh quality release. Confirm the alternate allocation with the planner."
+      },
+      "conversationId": "e6615f19954c408fa61b526fa0fe76c2",
+      "readBack": true
+    },
+    {
+      "run": "f82e4012-eada-45e3-9dbe-6d2cb4f02eb1",
+      "case": {
+        "id": "EX-2417",
+        "name": "Terminal strike",
+        "supplier": "Northstar",
+        "orders": 28,
+        "delay": 9,
+        "capacity": 50,
+        "confirmed": true
+      },
+      "mode": "Meko MCP",
+      "time": "2026-12-11T14:57:45.194Z",
+      "steps": [
+        {
+          "agent": "Intake",
+          "evidence": "EX-2417 · 28 one-unit priority orders · 9 days of delay"
+        },
+        {
+          "agent": "Supplier risk",
+          "evidence": "Retrieved planner-approved lane restriction from memory ef28baab-7c7e-4725-a5d9-35a134d1a04e"
+        },
+        {
+          "agent": "Impact",
+          "evidence": "28 × 50% = 14 whole orders potentially covered. 14 remain exposed."
+        },
+        {
+          "agent": "Policy and audit",
+          "evidence": "Propose splitting 14 orders via EAST. Planner approval required."
+        }
+      ],
+      "action": "Propose splitting 14 orders via EAST",
+      "protectedOrders": 14,
+      "remaining": 14,
+      "approval": "Awaiting planner",
+      "memory": {
+        "id": "ef28baab-7c7e-4725-a5d9-35a134d1a04e",
+        "text": "DL-FIX-08 | Northstar port delay | Use the EAST lane for a split shipment only. WEST requires a fresh quality release. Confirm the alternate allocation with the planner."
+      },
+      "conversationId": "f82e4012eada45e39dbe6d2cb4f02eb1",
+      "readBack": true
+    },
+    {
+      "run": "bca744d1-0f9e-4175-9a6d-163abf86db93",
+      "case": {
+        "id": "EX-2416",
+        "name": "Unconfirmed sailing",
+        "supplier": "Northstar",
+        "orders": 21,
+        "delay": 8,
+        "capacity": 60,
+        "confirmed": false
+      },
+      "mode": "Meko MCP",
+      "time": "2026-12-11T14:57:45.219Z",
+      "steps": [
+        {
+          "agent": "Intake",
+          "evidence": "EX-2416 · 21 one-unit priority orders · 8 days of delay"
+        },
+        {
+          "agent": "Supplier risk",
+          "evidence": "Retrieved planner-approved lane restriction from memory ef28baab-7c7e-4725-a5d9-35a134d1a04e"
+        },
+        {
+          "agent": "Impact",
+          "evidence": "21 × 60% = 12 whole orders potentially covered. 9 remain exposed."
+        },
+        {
+          "agent": "Policy and audit",
+          "evidence": "Escalate for a confirmed ship date. Planner approval required."
+        }
+      ],
+      "action": "Escalate for a confirmed ship date",
+      "protectedOrders": 12,
+      "remaining": 9,
+      "approval": "Awaiting planner",
+      "memory": {
+        "id": "ef28baab-7c7e-4725-a5d9-35a134d1a04e",
+        "text": "DL-FIX-08 | Northstar port delay | Use the EAST lane for a split shipment only. WEST requires a fresh quality release. Confirm the alternate allocation with the planner."
+      },
+      "conversationId": "bca744d10f9e41759a6d163abf86db93",
+      "readBack": true
+    },
+    {
+      "run": "ae3d4772-2c63-4cf5-a1a1-bf032e9a53c4",
+      "case": {
+        "id": "EX-2415",
+        "name": "Capacity cut",
+        "supplier": "Asteron",
+        "orders": 31,
+        "delay": 6,
+        "capacity": 35,
+        "confirmed": true
+      },
+      "mode": "Meko MCP",
+      "time": "2026-12-11T14:57:45.238Z",
+      "steps": [
+        {
+          "agent": "Intake",
+          "evidence": "EX-2415 · 31 one-unit priority orders · 6 days of delay"
+        },
+        {
+          "agent": "Supplier risk",
+          "evidence": "No applicable reviewed lane rule was retrieved."
+        },
+        {
+          "agent": "Impact",
+          "evidence": "31 × 35% = 10 whole orders potentially covered. 21 remain exposed."
+        },
+        {
+          "agent": "Policy and audit",
+          "evidence": "Reserve alternate capacity for 10 orders. Planner approval required."
+        }
+      ],
+      "action": "Reserve alternate capacity for 10 orders",
+      "protectedOrders": 10,
+      "remaining": 21,
+      "approval": "Awaiting planner",
+      "memory": null,
+      "conversationId": "ae3d47722c634cf5a1a1bf032e9a53c4",
+      "readBack": true
+    },
+    {
+      "run": "f7215d55-551b-47fc-8a1f-833d547bc5a9",
+      "case": {
+        "id": "EX-2414",
+        "name": "No qualified alternate",
+        "supplier": "Meridian",
+        "orders": 18,
+        "delay": 5,
+        "capacity": 0,
+        "confirmed": true
+      },
+      "mode": "Meko MCP",
+      "time": "2026-12-11T14:57:45.257Z",
+      "steps": [
+        {
+          "agent": "Intake",
+          "evidence": "EX-2414 · 18 one-unit priority orders · 5 days of delay"
+        },
+        {
+          "agent": "Supplier risk",
+          "evidence": "No applicable reviewed lane rule was retrieved."
+        },
+        {
+          "agent": "Impact",
+          "evidence": "18 × 0% = 0 whole orders potentially covered. 18 remain exposed."
+        },
+        {
+          "agent": "Policy and audit",
+          "evidence": "Escalate for a qualified alternate. Planner approval required."
+        }
+      ],
+      "action": "Escalate for a qualified alternate",
+      "protectedOrders": 0,
+      "remaining": 18,
+      "approval": "Awaiting planner",
+      "memory": null,
+      "conversationId": "f7215d55551b47fc8a1f833d547bc5a9",
+      "readBack": true
+    },
+    {
+      "run": "1f570bde-3eee-44e0-8d30-6a01e14bacde",
+      "case": {
+        "id": "EX-2413",
+        "name": "Inbound delay",
+        "supplier": "Bluepeak",
+        "orders": 37,
+        "delay": 5,
+        "capacity": 25,
+        "confirmed": true
+      },
+      "mode": "Meko MCP",
+      "time": "2026-12-11T14:57:45.275Z",
+      "steps": [
+        {
+          "agent": "Intake",
+          "evidence": "EX-2413 · 37 one-unit priority orders · 5 days of delay"
+        },
+        {
+          "agent": "Supplier risk",
+          "evidence": "No applicable reviewed lane rule was retrieved."
+        },
+        {
+          "agent": "Impact",
+          "evidence": "37 × 25% = 9 whole orders potentially covered. 28 remain exposed."
+        },
+        {
+          "agent": "Policy and audit",
+          "evidence": "Reserve alternate capacity for 9 orders. Planner approval required."
+        }
+      ],
+      "action": "Reserve alternate capacity for 9 orders",
+      "protectedOrders": 9,
+      "remaining": 28,
+      "approval": "Awaiting planner",
+      "memory": null,
+      "conversationId": "1f570bde3eee44e08d306a01e14bacde",
+      "readBack": true
+    },
+    {
+      "run": "80be33c4-dbf1-430b-bfcc-ad20921b68ec",
+      "case": {
+        "id": "EX-2412",
+        "name": "Customs inspection",
+        "supplier": "Solstice",
+        "orders": 24,
+        "delay": 7,
+        "capacity": 45,
+        "confirmed": false
+      },
+      "mode": "Meko MCP",
+      "time": "2026-12-11T14:57:45.295Z",
+      "steps": [
+        {
+          "agent": "Intake",
+          "evidence": "EX-2412 · 24 one-unit priority orders · 7 days of delay"
+        },
+        {
+          "agent": "Supplier risk",
+          "evidence": "No applicable reviewed lane rule was retrieved."
+        },
+        {
+          "agent": "Impact",
+          "evidence": "24 × 45% = 10 whole orders potentially covered. 14 remain exposed."
+        },
+        {
+          "agent": "Policy and audit",
+          "evidence": "Escalate for a confirmed ship date. Planner approval required."
+        }
+      ],
+      "action": "Escalate for a confirmed ship date",
+      "protectedOrders": 10,
+      "remaining": 14,
+      "approval": "Awaiting planner",
+      "memory": null,
+      "conversationId": "80be33c4dbf1430bbfccad20921b68ec",
+      "readBack": true
+    },
+    {
+      "run": "9a788e28-8c2d-4fdd-9072-a06d33224a28",
+      "case": {
+        "id": "EX-2411",
+        "name": "Allocation cap",
+        "supplier": "Cedarline",
+        "orders": 12,
+        "delay": 2,
+        "capacity": 100,
+        "confirmed": true
+      },
+      "mode": "Meko MCP",
+      "time": "2026-12-11T14:57:45.313Z",
+      "steps": [
+        {
+          "agent": "Intake",
+          "evidence": "EX-2411 · 12 one-unit priority orders · 2 days of delay"
+        },
+        {
+          "agent": "Supplier risk",
+          "evidence": "No applicable reviewed lane rule was retrieved."
+        },
+        {
+          "agent": "Impact",
+          "evidence": "12 × 100% = 12 whole orders potentially covered. 0 remain exposed."
+        },
+        {
+          "agent": "Policy and audit",
+          "evidence": "Reserve alternate capacity for 12 orders. Planner approval required."
+        }
+      ],
+      "action": "Reserve alternate capacity for 12 orders",
+      "protectedOrders": 12,
+      "remaining": 0,
+      "approval": "Awaiting planner",
+      "memory": null,
+      "conversationId": "9a788e288c2d4fdd9072a06d33224a28",
+      "readBack": true
+    },
+    {
+      "run": "7b272ac4-14a4-4438-96a4-6e2d7192d19e",
+      "case": {
+        "id": "EX-2410",
+        "name": "Late ship notice",
+        "supplier": "Eastwind",
+        "orders": 9,
+        "delay": 3,
+        "capacity": 0,
+        "confirmed": false
+      },
+      "mode": "Meko MCP",
+      "time": "2026-12-11T14:57:45.333Z",
+      "steps": [
+        {
+          "agent": "Intake",
+          "evidence": "EX-2410 · 9 one-unit priority orders · 3 days of delay"
+        },
+        {
+          "agent": "Supplier risk",
+          "evidence": "No applicable reviewed lane rule was retrieved."
+        },
+        {
+          "agent": "Impact",
+          "evidence": "9 × 0% = 0 whole orders potentially covered. 9 remain exposed."
+        },
+        {
+          "agent": "Policy and audit",
+          "evidence": "Escalate for a confirmed ship date. Planner approval required."
+        }
+      ],
+      "action": "Escalate for a confirmed ship date",
+      "protectedOrders": 0,
+      "remaining": 9,
+      "approval": "Awaiting planner",
+      "memory": null,
+      "conversationId": "7b272ac414a4443896a46e2d7192d19e",
+      "readBack": true
+    },
+    {
+      "run": "623aa00e-54e8-4476-97ca-aa50625bee6e",
+      "case": {
+        "id": "EX-2409",
+        "name": "Carrier capacity",
+        "supplier": "Pinecrest",
+        "orders": 15,
+        "delay": 4,
+        "capacity": 20,
+        "confirmed": true
+      },
+      "mode": "Meko MCP",
+      "time": "2026-12-11T14:57:45.352Z",
+      "steps": [
+        {
+          "agent": "Intake",
+          "evidence": "EX-2409 · 15 one-unit priority orders · 4 days of delay"
+        },
+        {
+          "agent": "Supplier risk",
+          "evidence": "No applicable reviewed lane rule was retrieved."
+        },
+        {
+          "agent": "Impact",
+          "evidence": "15 × 20% = 3 whole orders potentially covered. 12 remain exposed."
+        },
+        {
+          "agent": "Policy and audit",
+          "evidence": "Reserve alternate capacity for 3 orders. Planner approval required."
+        }
+      ],
+      "action": "Reserve alternate capacity for 3 orders",
+      "protectedOrders": 3,
+      "remaining": 12,
+      "approval": "Awaiting planner",
+      "memory": null,
+      "conversationId": "623aa00e54e8447697caaa50625bee6e",
+      "readBack": true
+    }
+  ]
+}

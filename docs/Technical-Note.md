@@ -25,7 +25,13 @@ In practice mode the same planning logic runs against the selected inputs. The e
 
 The recorded local Northstar run covered 25 of 42 orders at 60% alternate capacity. At 80%, the same case covered 33. The Eastwind case had no confirmed ship date, reached escalation, and exported its evidence. These are observed prototype outputs on synthetic inputs. Business savings, human explanation time and LLM token savings were not measured.
 
-The official Linux x64 Meko release 1.20261210.0 matched its published SHA-256. The service could not open its required Unix socket in the build environment. Live Meko search, memory write and conversation readback therefore remain unverified for this release. The verification script requires a real Meko instance and writes its evidence only after all assertions pass. The included browser recording shows practice mode.
+On December 11, 2026, GitHub Actions started the official Linux x64 Meko release 1.20261210.0 and checked the published archive digest. The verifier retrieved all ten decisions from ten distinct Meko conversations. The reviewer wrote the Northstar rule DL-FIX-08. The supplier-risk agent retrieved the same memory ID and changed its recommendation from a request for lane qualification to a proposed split of 25 orders via EAST. The 17 remaining orders still needed a plan.
+
+[Verification run](https://github.com/kaushalakshay012-commits/contextcon-decision-ledger/actions/runs/48808004791) · [Ten decision records and the original memory receipt](../evidence/verified.json)
+
+The 21-second competition recording shows a separate fresh datapack, a new review of the same rule and a planner marking the resulting proposal as reviewed. Its exported case report records 25 covered and 17 exposed. English narration was added to the captured frames.
+
+[Competition recording](https://raw.githubusercontent.com/kaushalakshay012-commits/contextcon-decision-ledger/main/demo/Decision-Ledger-Live.mp4) · [Reviewed case export](../evidence/live-audit.json)
 
 ## Reproduction and rights
 
