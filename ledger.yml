@@ -1,0 +1,61 @@
+name: Verify Decision Ledger on Meko
+on:
+  workflow_dispatch:
+  push:
+    branches: [contextcon-decision-ledger, main]
+    paths: ['engine.mjs', 'meko.mjs', 'scripts/verify.mjs', 'scripts/record-live.mjs', '.github/workflows/ledger.yml']
+permissions:
+  contents: read
+jobs:
+  meko:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Start the pinned open source release
+        shell: bash
+        run: |
+          set -euo pipefail
+          export MEKO_HOME="$RUNNER_TEMP/ledger-datapack"
+          release=1.20261210.0
+          cd "$RUNNER_TEMP"
+          curl --fail --location --retry 2 "https://github.com/yugabyte/meko/releases/download/meko-v$release/meko-$release-linux-x64.tar.gz" -o meko.tgz
+          echo 'f829b0c1c6a2fcb90a6ba266e19759fdf101e214fe32fe27e7fe8522ec767fb6  meko.tgz' | sha256sum -c -
+          tar xf meko.tgz
+          bin="$RUNNER_TEMP/meko-$release/bin"
+          ln -sf "$bin/meko" "$bin/meko-cli"
+          "$bin/meko" start
+          for i in {1..80}; do
+            if "$bin/meko-cli" create_datapack "Ledger CI" --json > pack.json; then break; fi
+            sleep 2
+          done
+          id=$(jq -er '.. | objects | (.datapack_id // empty)' pack.json | head -1)
+          key=$("$bin/meko" token)
+          echo "::add-mask::$key"
+          echo "MEKO_API_KEY=$key" >> "$GITHUB_ENV"
+          echo "MEKO_DATAPACK_ID=$id" >> "$GITHUB_ENV"
+      - run: node scripts/verify.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verified-decision-traces
+          path: evidence/verified.json
+      - name: Record the before-and-after in a fresh datapack
+        shell: bash
+        run: |
+          set -euo pipefail
+          export MEKO_HOME="$RUNNER_TEMP/ledger-datapack"
+          bin="$RUNNER_TEMP/meko-1.20261210.0/bin"
+          "$bin/meko-cli" create_datapack "Ledger recording" --json > "$RUNNER_TEMP/video-pack.json"
+          export MEKO_DATAPACK_ID=$(jq -er '.. | objects | (.datapack_id // empty)' "$RUNNER_TEMP/video-pack.json" | head -1)
+          npm install --no-save --no-package-lock --ignore-scripts playwright-core@1.56.1
+          if ! command -v ffmpeg >/dev/null; then sudo apt-get update -qq && sudo apt-get install -y ffmpeg; fi
+          export CHROME_PATH=$(command -v google-chrome)
+          node scripts/record-live.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: live-demo-and-audits
+          path: evidence/
+          if-no-files-found: error
